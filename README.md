@@ -21,13 +21,13 @@ Trabalho com **APIs, agentes de IA e automações**, conectando modelos de lingu
 
 <br />
 
-<img src="./assets/sections/02-projects.svg" width="100%" alt="§ 02 — Ideias em produção" />
+<img src="./assets/sections/02-projects.svg" width="100%" alt="§ 02 — Arquiteturas em produção" />
 
 <p>
-  <img src="./assets/projects/sys_001.svg" width="49%" alt="SYS_001 — Farmácia Ativa AI. Agente de IA no WhatsApp conectado a pedidos, clientes e entregas por MCP, com consultas em tempo real aos dados operacionais de uma indústria farmacêutica. Stack: FastMCP, FastAPI, PostgreSQL, Evolution API." />
-  <img src="./assets/projects/sys_002.svg" width="49%" alt="SYS_002 — Disupra IA. Assistente de IA para distribuição com 12 ferramentas MCP especializadas, organizadas com o padrão repository. Stack: Anthropic SDK, FastAPI, PostgreSQL." />
-  <img src="./assets/projects/sys_003.svg" width="49%" alt="SYS_003 — n8n Dispatch. Automação de mensagens em dois canais de WhatsApp, com retentativas, normalização por filial e tratamento de fuso horário. Stack: n8n, ZPro, Evolution API, Redis." />
-  <img src="./assets/projects/sys_004.svg" width="49%" alt="SYS_004 — Text-to-SQL Winthor. Fine-tuning de Qwen para consultar um esquema Oracle/TOTVS com 2.528 tabelas em linguagem natural, treinado com Unsloth e LoRA. Stack: Qwen, Unsloth, LoRA, Oracle." />
+  <img src="./assets/projects/sys_001.svg" width="49%" alt="SYS_001 — Agente conversacional. Arquitetura agente + MCP: canal de mensageria conectado a um agente de IA que consulta sistemas internos em tempo real por meio de um servidor MCP. Stack: FastMCP, FastAPI, PostgreSQL, Evolution API." />
+  <img src="./assets/projects/sys_002.svg" width="49%" alt="SYS_002 — Assistente com tools. Arquitetura de tool calling: um LLM orquestra ferramentas especializadas que acessam os dados por uma camada repository. Stack: Anthropic SDK, FastAPI, PostgreSQL." />
+  <img src="./assets/projects/sys_003.svg" width="49%" alt="SYS_003 — Pipeline de mensageria. Fila de envios em múltiplos canais com normalização dos dados, tratamento de fuso horário e retentativas automáticas. Stack: n8n, Evolution API, WABA, Redis." />
+  <img src="./assets/projects/sys_004.svg" width="49%" alt="SYS_004 — Text-to-SQL. Modelo open-weight ajustado com LoRA para traduzir linguagem natural em SQL sobre um esquema de ERP com milhares de tabelas. Stack: Qwen, Unsloth, LoRA, Oracle." />
 </p>
 
 <br />

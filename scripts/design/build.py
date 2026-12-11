@@ -300,18 +300,18 @@ def stack():
 
 # ------------------------------------------------------------------ projetos
 PROJECTS = [
-    ("SYS_001", "Farmácia Ativa AI", "AGENTE DE IA",
-     "Agente no WhatsApp conectado a pedidos, clientes e entregas por MCP, com consultas em tempo real aos dados operacionais de uma indústria farmacêutica.",
-     ["WHATSAPP", "MCP", "PEDIDOS", "ENTREGAS"], "FastMCP · FastAPI · PostgreSQL · Evolution API"),
-    ("SYS_002", "Disupra IA", "ASSISTENTE DE IA",
-     "Assistente para distribuição com 12 ferramentas MCP especializadas, organizadas com o padrão repository para acessar os dados do negócio.",
-     ["PERGUNTA", "12 TOOLS", "REPOSITORY", "RESPOSTA"], "Anthropic SDK · FastAPI · PostgreSQL"),
-    ("SYS_003", "n8n Dispatch", "AUTOMAÇÃO",
-     "Disparo de mensagens em dois canais de WhatsApp, com retentativas, normalização por filial e tratamento de fuso horário.",
-     ["FILA", "NORMALIZA", "ENVIA", "RETENTA"], "n8n · ZPro · Evolution API · Redis"),
-    ("SYS_004", "Text-to-SQL Winthor", "FINE-TUNING",
-     "Fine-tuning de Qwen para consultar um esquema Oracle / TOTVS em linguagem natural, treinado com Unsloth e LoRA sobre 2.528 tabelas.",
-     ["PERGUNTA", "QWEN + LORA", "SQL", "ORACLE"], "Qwen · Unsloth · LoRA · Oracle"),
+    ("SYS_001", "Agente conversacional", "ARQUITETURA · AGENTE + MCP",
+     "Canal de mensageria conectado a um agente de IA que consulta sistemas internos em tempo real por meio de um servidor MCP.",
+     ["CANAL", "AGENTE", "MCP", "DADOS"], "FastMCP · FastAPI · PostgreSQL · Evolution API"),
+    ("SYS_002", "Assistente com tools", "ARQUITETURA · TOOL CALLING",
+     "LLM orquestra um conjunto de ferramentas especializadas; cada uma acessa os dados por uma camada repository, isolando o modelo do banco.",
+     ["PERGUNTA", "LLM", "TOOLS", "REPOSITORY"], "Anthropic SDK · FastAPI · PostgreSQL"),
+    ("SYS_003", "Pipeline de mensageria", "ARQUITETURA · AUTOMAÇÃO",
+     "Fila de envios em múltiplos canais com normalização dos dados, tratamento de fuso horário e retentativas automáticas.",
+     ["FILA", "NORMALIZA", "ENVIA", "RETENTA"], "n8n · Evolution API · WABA · Redis"),
+    ("SYS_004", "Text-to-SQL", "ARQUITETURA · FINE-TUNING",
+     "Modelo open-weight ajustado com LoRA para traduzir perguntas em linguagem natural para SQL sobre um esquema de ERP com milhares de tabelas.",
+     ["PERGUNTA", "LLM + LORA", "SQL", "ERP"], "Qwen · Unsloth · LoRA · Oracle"),
 ]
 
 
@@ -394,7 +394,7 @@ def contact():
 if __name__ == "__main__":
     header()
     for args in [("01", "Stack", "6 BARRAMENTOS", "01-stack"),
-                 ("02", "Ideias em produção", "SYS_001 — SYS_004", "02-projects"),
+                 ("02", "Arquiteturas em produção", "SYS_001 — SYS_004", "02-projects"),
                  ("03", "Como eu construo", "BUILD LOOP", "03-process"),
                  ("04", "Atividade no GitHub", "TELEMETRY · LIVE", "04-activity"),
                  ("05", "Formação", "LOG", "05-education")]:
