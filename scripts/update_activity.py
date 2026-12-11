@@ -50,53 +50,67 @@ def fetch_activity(login):
     return calendar["totalContributions"], public_commits, days
 
 
+VOID, CARBON, PHOSPHOR, DUST, ANALOG, INK, LINE = (
+    "#080808", "#141414", "#f5f3ed", "#cbc8be", "#85837d", "#55534f", "#2b2a27")
+MONO = "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+SANS = "'Space Grotesk', 'IBM Plex Sans', 'Segoe UI', Ubuntu, Arial, sans-serif"
+
+
 def render_card(login, total, commits, days):
     today = datetime.now(ZoneInfo("America/Recife")).date()
     dates = [today - timedelta(days=89-i) for i in range(90)]
     counts = [days.get(day.isoformat(), 0) for day in dates]
     active = sum(count > 0 for count in counts[-30:])
     peak = max(5, max(counts))
-    svg = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title description">
+    svg = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
 <title id="title">Atividade de {escape(login)} no GitHub</title>
 <desc id="description">{commits} commits públicos e {total} contribuições nos últimos 12 meses. {active} dias ativos nos últimos 30 dias. Gráfico diário dos últimos 90 dias; escala de 0 a {peak} contribuições.</desc>
 <style>
-text {{font-family: 'Segoe UI', Ubuntu, Arial, sans-serif}}
-.label {{fill:#a6b5c8;font-size:14px}}
-.value {{fill:#eff3f8;font-size:34px;font-weight:600}}
-.period {{fill:#a6b5c8;font-size:12px}}
+text {{font-family:{MONO};letter-spacing:1.2px}}
+.label {{fill:{ANALOG};font-size:11px}}
+.value {{fill:{PHOSPHOR};font-family:{SANS};font-size:40px;font-weight:500;letter-spacing:-1px}}
+.period {{fill:{ANALOG};font-size:10.5px}}
 .bar {{animation:appear .65s ease both}}
+.blink {{animation:blink 1.1s steps(1) infinite}}
 @keyframes appear {{from {{opacity:0}} to {{opacity:1}}}}
-@media (prefers-reduced-motion:reduce) {{.bar {{animation:none}}}}
+@keyframes blink {{50% {{opacity:0}}}}
+@media (prefers-reduced-motion:reduce) {{.bar,.blink {{animation:none}}}}
 </style>
-<rect width="900" height="340" rx="12" fill="#080e16"/>
-<path d="M28 30h24" stroke="#97c5fa" stroke-width="2" stroke-linecap="round"/>
-<text x="64" y="35" fill="#97c5fa" font-size="14" font-weight="600" letter-spacing="1.5">ATIVIDADE NO GITHUB</text>''']
-    for x, label, value, period in (
-        (28, "Commits públicos", commits, "Últimos 12 meses"),
-        (325, "Contribuições", total, "Últimos 12 meses"),
-        (622, "Dias ativos", active, "Últimos 30 dias"),
-    ):
-        svg.append(f'<text class="label" x="{x}" y="76">{label}</text>'
-                   f'<text class="value" x="{x}" y="115">{value:,}</text>'
-                   f'<text class="period" x="{x}" y="137">{period}</text>')
-    svg.append('<path d="M28 160h844" stroke="#1d2d40"/>'
-               '<text class="label" x="28" y="185">Contribuições diárias · últimos 90 dias</text>')
-    left, width, baseline, chart_height = 52, 820, 272, 66
+<rect width="900" height="360" fill="{VOID}"/>
+<rect x=".5" y=".5" width="899" height="359" fill="none" stroke="{LINE}"/>
+<text x="28" y="32" fill="{DUST}" font-size="10.5">FIG. 04 — GITHUB TELEMETRY</text>
+<rect class="blink" x="{900-28-8}" y="24" width="8" height="8" fill="{PHOSPHOR}"/>
+<text x="{900-28-18}" y="32" class="period" text-anchor="end">@{escape(login.upper())} · LIVE</text>
+<path d="M0 48.5h900" stroke="{LINE}"/>''']
+    for i, (x, label, value, period) in enumerate((
+        (28, "COMMITS PÚBLICOS", commits, "ÚLTIMOS 12 MESES"),
+        (320, "CONTRIBUIÇÕES", total, "ÚLTIMOS 12 MESES"),
+        (612, "DIAS ATIVOS", active, "ÚLTIMOS 30 DIAS"),
+    ), 1):
+        if i > 1:
+            svg.append(f'<path d="M{x-20}.5 68v80" stroke="{LINE}"/>')
+        svg.append(f'<text class="label" x="{x}" y="80">0{i} / {label}</text>'
+                   f'<text class="value" x="{x}" y="124">{value:,}</text>'
+                   f'<text class="period" x="{x}" y="146">{period}</text>')
+    svg.append(f'<path d="M0 172.5h900" stroke="{LINE}"/>'
+               f'<text class="label" x="28" y="200">CONTRIBUIÇÕES DIÁRIAS :: ÚLTIMOS 90 DIAS</text>')
+    left, width, baseline, chart_height = 52, 820, 288, 66
     for value in (0, peak):
         y = baseline - chart_height * value / peak
-        svg.append(f'<path d="M{left} {y:.2f}h{width}" stroke="#1d2d40"/>'
+        svg.append(f'<path d="M{left} {y:.2f}h{width}" stroke="{LINE}" stroke-dasharray="{"0" if value == 0 else "2 4"}"/>'
                    f'<text x="28" y="{y+4:.2f}" class="period">{value}</text>')
     step = width / len(counts)
     for i, (day, count) in enumerate(zip(dates, counts)):
         height = max(2, chart_height * count / peak)
         x, y = left + i * step, baseline - height
-        color = "#97c5fa" if count else "#25364a"
-        svg.append(f'<rect class="bar" x="{x:.2f}" y="{y:.2f}" width="{step-2:.2f}" height="{height:.2f}" rx="1.5" fill="{color}" style="animation-delay:{i*4}ms">'
+        color = PHOSPHOR if count else INK
+        svg.append(f'<rect class="bar" x="{x:.2f}" y="{y:.2f}" width="{step-2:.2f}" height="{height:.2f}" fill="{color}" style="animation-delay:{i*4}ms">'
                    f'<title>{day.strftime("%d/%m/%Y")}: {count} contribuições</title></rect>')
     for index, anchor in ((0, "start"), (44, "middle"), (89, "end")):
         x = left + index * step + (step - 2 if index == 89 else 0)
-        svg.append(f'<text x="{x:.2f}" y="293" class="period" text-anchor="{anchor}">{dates[index].strftime("%d/%m")}</text>')
-    svg.append(f'<text x="28" y="321" class="period">Fonte: GitHub · Atualizado em {today.strftime("%d/%m/%Y")}</text></svg>')
+        svg.append(f'<text x="{x:.2f}" y="308" class="period" text-anchor="{anchor}">{dates[index].strftime("%d/%m")}</text>')
+    svg.append(f'<path d="M0 324.5h900" stroke="{LINE}"/>'
+               f'<text x="28" y="346" class="period">FONTE :: GITHUB GRAPHQL · ATUALIZADO EM {today.strftime("%d/%m/%Y")}</text></svg>')
     return "\n".join(svg) + "\n"
 
 
